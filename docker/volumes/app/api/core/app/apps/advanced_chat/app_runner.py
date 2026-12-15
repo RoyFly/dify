@@ -149,7 +149,8 @@ class AdvancedChatAppRunner(WorkflowBasedAppRunner):
                 conversation_variables=conversation_variables,
             )
 
-            model_name = inputs.get("model_name")
+            extras = self.application_generate_entity.extras or {}
+            model_name = extras.get("model_name_override") or inputs.get("model_name")
             if isinstance(model_name, str) and model_name.strip():
                 for node in graph_config.get("nodes", []):
                     data = node.get("data", {})
