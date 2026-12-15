@@ -25,6 +25,8 @@ from core.moderation.input_moderation import InputModeration
 from core.variables.variables import VariableUnion
 from core.workflow.callbacks import WorkflowCallback, WorkflowLoggingCallback
 from core.workflow.entities.variable_pool import VariablePool
+from core.workflow.graph_engine.entities.event import NodeRunStartedEvent
+from core.workflow.nodes.llm.entities import LLMNodeData
 from core.workflow.system_variable import SystemVariable
 from core.workflow.variable_loader import VariableLoader
 from core.workflow.workflow_entry import WorkflowEntry
@@ -183,6 +185,13 @@ class AdvancedChatAppRunner(WorkflowBasedAppRunner):
         )
 
         for event in generator:
+            if isinstance(event, NodeRunStartedEvent) and isinstance(event.node_data, LLMNodeData):
+                logger.info(
+                    "LLM node started: workflow_run_id=%s node_id=%s model_name=%r",
+                    self.application_generate_entity.workflow_run_id,
+                    event.node_id,
+                    event.node_data.model.name,
+                )
             self._handle_event(workflow_entry, event)
 
     def handle_input_moderation(
