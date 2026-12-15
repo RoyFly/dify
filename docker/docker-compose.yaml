@@ -615,8 +615,7 @@ services:
       - ./volumes/app/api/services/tools/api_tools_manage_service.py:/app/api/services/tools/api_tools_manage_service.py
       - ./volumes/app/api/services/app_dsl_service.py:/app/api/services/app_dsl_service.py
       - ./volumes/app/api/factories/file_factory.py:/app/api/factories/file_factory.py
-      - ./volumes/app/api/services/app_generate_service.py:/app/api/services/app_generate_service.py
-      - ./volumes/app/api/core/app/apps/advanced_chat/app_generator.py:/app/api/core/app/apps/advanced_chat/app_generator.py
+      - ./volumes/app/api/core/app/apps/advanced_chat/app_runner.py:/app/api/core/app/apps/advanced_chat/app_runner.py:ro
       - ./volumes/app/api/core/plugin/impl/base.py:/app/api/core/plugin/impl/base.py:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -659,8 +658,7 @@ services:
       - ./volumes/app/api/services/tools/api_tools_manage_service.py:/app/api/services/tools/api_tools_manage_service.py
       - ./volumes/app/api/services/app_dsl_service.py:/app/api/services/app_dsl_service.py
       - ./volumes/app/api/factories/file_factory.py:/app/api/factories/file_factory.py
-      - ./volumes/app/api/services/app_generate_service.py:/app/api/services/app_generate_service.py
-      - ./volumes/app/api/core/app/apps/advanced_chat/app_generator.py:/app/api/core/app/apps/advanced_chat/app_generator.py
+      - ./volumes/app/api/core/app/apps/advanced_chat/app_runner.py:/app/api/core/app/apps/advanced_chat/app_runner.py:ro
       - ./volumes/app/api/core/plugin/impl/base.py:/app/api/core/plugin/impl/base.py:ro
 
     extra_hosts:
