@@ -617,6 +617,7 @@ services:
       - ./volumes/app/api/factories/file_factory.py:/app/api/factories/file_factory.py
       - ./volumes/app/api/services/app_generate_service.py:/app/api/services/app_generate_service.py
       - ./volumes/app/api/core/app/apps/advanced_chat/app_generator.py:/app/api/core/app/apps/advanced_chat/app_generator.py
+      - ./volumes/app/api/core/plugin/impl/base.py:/app/api/core/plugin/impl/base.py:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
       - "local:host-gateway"
@@ -660,6 +661,7 @@ services:
       - ./volumes/app/api/factories/file_factory.py:/app/api/factories/file_factory.py
       - ./volumes/app/api/services/app_generate_service.py:/app/api/services/app_generate_service.py
       - ./volumes/app/api/core/app/apps/advanced_chat/app_generator.py:/app/api/core/app/apps/advanced_chat/app_generator.py
+      - ./volumes/app/api/core/plugin/impl/base.py:/app/api/core/plugin/impl/base.py:ro
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -682,6 +684,8 @@ services:
       # Startup mode, 'worker_beat' starts the Celery beat for scheduling periodic tasks.
       MODE: beat
       TZ: Asia/Shanghai
+    volumes:
+      - ./volumes/app/api/core/plugin/impl/base.py:/app/api/core/plugin/impl/base.py:ro
     depends_on:
       db:
         condition: service_healthy
